@@ -49,7 +49,8 @@ npx github:xxd-ryh/skillforge init my-skill
 | --- | --- | --- |
 | `forge init` | 交互式生成 Skill 项目 | ✅ |
 | `forge validate [dir]` | 校验 SKILL.md 字段完整性 + 格式 + 安全检查 | ✅ |
-| `forge test` | 本地沙箱模拟调用 | 🔜 v0.3 |
+| `forge search [keyword]` | 在 registry 中搜索 Skill（多镜像回退，国内可达） | ✅ |
+| `forge test` | 本地沙箱模拟调用 | 🔜 v0.4 |
 | `forge publish` | 一键发布 + 注册 registry | 🔜 v1.0 |
 
 ### 🔍 forge validate 检查项
@@ -62,6 +63,30 @@ npx github:xxd-ryh/skillforge init my-skill
 forge validate              # 校验当前目录
 forge validate ./my-skill   # 校验指定目录（有错误时退出码 1，可接入 CI）
 ```
+
+## 🏛️ 官方模板（可直接复制使用）
+
+三个精品官方 Skill，位于 [`official/`](official/)，全部通过 `forge validate`，CI 自动守护质量：
+
+| 模板 | 品类 | 形态 | 能力 |
+| --- | --- | --- | --- |
+| [`code-reviewer`](official/code-reviewer/) | 代码审查 | MCP Server | 安全/性能/可读性三维审查，分级报告，规则库可定制 |
+| [`weekly-report`](official/weekly-report/) | 内容生成 | 基础 SKILL.md | 流水账 → 四桶结构化周报，量化产出不编造 |
+| [`data-cleaner`](official/data-cleaner/) | 数据分析 | MCP Server | CSV 确定性清洗（去重/规范化），LLM 不碰原始数据 |
+
+## 📖 Registry
+
+`registry/index.json` 是中央注册表——**提 PR 追加条目即可收录**，CI 自动校验格式（必填字段、命名规范、category 白名单、official 条目 SKILL.md 存在性）。
+
+搜索已收录的 Skill：
+
+```bash
+forge search 代码审查
+forge search csv
+forge search          # 列出全部
+```
+
+读取链路按国内可达性设计，三级回退：jsDelivr CDN → GitHub raw → GitHub API。
 
 ## 📐 内置模板
 

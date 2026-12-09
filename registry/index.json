@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-09",
+  "description": "SkillForge Skill 注册表 —— 提 PR 追加条目即可收录，CI 自动校验格式",
+  "categories": ["code-review", "data-analysis", "content-generation", "workflow-automation"],
+  "skills": [
+    {
+      "name": "code-reviewer",
+      "description": "对代码变更进行安全性、性能、可读性三维审查，输出分级发现清单",
+      "category": "code-review",
+      "template": "mcp-server",
+      "repo": "xxd-ryh/skillforge",
+      "path": "official/code-reviewer",
+      "author": "xxd-ryh",
+      "official": true,
+      "triggers": ["审查代码", "review my code", "代码审查", "检查这段代码"],
+      "tags": ["code", "review", "quality"],
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "name": "weekly-report",
+      "description": "把本周零散工作记录整理成结构化周报：自动分类、量化产出、标注风险",
+      "category": "content-generation",
+      "template": "basic",
+      "repo": "xxd-ryh/skillforge",
+      "path": "official/weekly-report",
+      "author": "xxd-ryh",
+      "official": true,
+      "triggers": ["整理周报", "写本周总结", "weekly report", "周报"],
+      "tags": ["writing", "productivity", "report"],
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "name": "data-cleaner",
+      "description": "清洗 CSV 数据：去空白、去空行、去重复行、规范化格式，输出清洗报告",
+      "category": "data-analysis",
+      "template": "mcp-server",
+      "repo": "xxd-ryh/skillforge",
+      "path": "official/data-cleaner",
+      "author": "xxd-ryh",
+      "official": true,
+      "triggers": ["清洗数据", "去重", "整理 CSV", "clean csv"],
+      "tags": ["data", "csv", "cleaning"],
+      "updatedAt": "2026-12-09"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "data-cleaner",
+  "version": "1.0.0",
+  "description": "清洗 CSV 数据：去重、去空白、规范化格式并输出清洗报告",
+  "type": "module",
+  "main": "server.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.0"
+  }
+}

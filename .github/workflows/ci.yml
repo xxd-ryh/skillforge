@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 1. CLI 自身语法检查
+      - name: Syntax check
+        run: |
+          node --check bin/forge.js
+          for f in src/commands/*.js src/utils/*.js scripts/*.mjs; do node --check "$f"; done
+
+      # 2. 官方模板 SKILL.md 校验（forge validate 自举）
+      - name: Validate official skills
+        run: |
+          for d in official/*/; do
+            echo "=== ${d} ==="
+            node bin/forge.js validate "${d%/}"
+          done
+
+      # 3. registry 条目校验（质量筛选机制的雏形）
+      - name: Check registry
+        run: node scripts/check-registry.mjs

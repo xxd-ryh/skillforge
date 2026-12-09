@@ -1,6 +1,6 @@
 {
   "name": "skillforge",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "一条命令，生成你的第一个 AI Agent Skill",
   "type": "module",
   "license": "MIT",

@@ -9,6 +9,7 @@ import { Command } from 'commander';
 import chalk from 'chalk';
 import { init } from '../src/commands/init.js';
 import { validate } from '../src/commands/validate.js';
+import { search } from '../src/commands/search.js';
 
 const program = new Command();
 
@@ -32,6 +33,11 @@ program
   .command('validate [dir]')
   .description('校验 Skill 目录：SKILL.md 字段完整性 + 格式规范 + 安全检查')
   .action(validate);
+
+program
+  .command('search [keyword]')
+  .description('在 registry 中按名称/描述/触发词/标签搜索 Skill')
+  .action(search);
 
 // 未知命令兜底
 program.on('command:*', ([cmd]) => {
