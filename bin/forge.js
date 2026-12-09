@@ -7,16 +7,22 @@
  */
 import { Command } from 'commander';
 import chalk from 'chalk';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { init } from '../src/commands/init.js';
 import { validate } from '../src/commands/validate.js';
 import { search } from '../src/commands/search.js';
+
+const pkg = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf-8')
+);
 
 const program = new Command();
 
 program
   .name('forge')
   .description('SkillForge —— 一条命令，生成你的第一个 AI Agent Skill')
-  .version('0.1.0', '-v, --version', '输出版本号')
+  .version(pkg.version, '-v, --version', '输出版本号')
   .helpOption('-h, --help', '输出帮助信息');
 
 program

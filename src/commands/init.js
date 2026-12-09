@@ -12,6 +12,7 @@
  */
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
 import fs from 'fs-extra';
 import chalk from 'chalk';
 import inquirer from 'inquirer';
@@ -24,6 +25,20 @@ const TEMPLATES = [
 ];
 
 const TEMPLATE_VALUES = TEMPLATES.map((t) => t.value);
+
+/** 从 git 全局配置探测作者名，探测不到返回 null（模板回退占位符） */
+function detectAuthor() {
+  try {
+    const name = execSync('git config user.name', {
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .toString()
+      .trim();
+    return name || null;
+  } catch {
+    return null;
+  }
+}
 
 /** 将用户输入规范化为 lowercase-hyphen 名称 */
 function normalizeName(raw) {
@@ -134,6 +149,7 @@ export async function init(rawName, options = {}) {
       skillName: name,
       description,
       date: new Date().toISOString().split('T')[0],
+      author: detectAuthor() || 'your-github-username',
     };
 
     const files = await copyTemplate({ templateDir, targetDir, variables });

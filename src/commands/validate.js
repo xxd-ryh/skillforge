@@ -101,7 +101,7 @@ export async function validate(dirArg) {
     for (const field of REQUIRED_SKILL_FIELDS) {
       const v = fm.fields[field];
       results.push(
-        v ? { group: 'B. 字段规范', ...CHECKS.pass(`frontmatter.${field} = ${JSON.stringify(v)}`) }
+        v ? { group: 'B. 字段规范', ...CHECKS.pass(`frontmatter.${field} = "${String(v).replace(/\s+/g, ' ').trim()}"`) }
           : { group: 'B. 字段规范', ...CHECKS.error(`frontmatter.${field} 缺失或为空`) }
       );
     }
