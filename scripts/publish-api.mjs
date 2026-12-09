@@ -108,7 +108,17 @@ try {
   }
 
   // 2. 上传 blob
-  const parent = await api('GET', `/repos/${ownerLogin}/${repoName}/git/ref/heads/main`).catch(() => null);
+  // 注意：Git Data API 在空仓库上返回 409，需先用 Contents API 引导出首个提交
+  let parent = await api('GET', `/repos/${ownerLogin}/${repoName}/git/ref/heads/main`).catch(() => null);
+  if (!parent) {
+    await api('PUT', `/repos/${ownerLogin}/${repoName}/contents/README.md`, {
+      message: 'chore: bootstrap repository',
+      content: b64('SkillForge\n'),
+    });
+    parent = await api('GET', `/repos/${ownerLogin}/${repoName}/git/ref/heads/main`);
+    console.log('ℹ 空仓库已用 Contents API 引导首个提交');
+  }
+
   const treeEntries = [];
   for (const f of files) {
     const content = execSync(`git show HEAD:${f}`, { cwd: repoRoot, maxBuffer: 10 * 1024 * 1024 });
