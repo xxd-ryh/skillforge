@@ -6,6 +6,8 @@
 
 从 `forge init` 到可运行的 SKILL.md，只需要 30 秒。
 
+<img src="docs/demo.gif" alt="forge init 实际运行演示" width="800">
+
 </div>
 
 ![License](https://img.shields.io/badge/license-MIT-green)
