@@ -55,7 +55,7 @@ if (dryRun) {
 }
 
 // ── GitHub API 封装 ─────────────────────────────────────────
-async function api(method, urlPath, body) {
+async function api(method, urlPath, body, attempt = 1) {
   const res = await fetch(`${API}${urlPath}`, {
     method,
     headers: {
@@ -70,6 +70,13 @@ async function api(method, urlPath, body) {
   const text = await res.text();
   const data = text ? JSON.parse(text) : {};
   if (!res.ok) {
+    // 瞬时风控/限流（403/429/5xx）：退避后重试，最多 3 次
+    if ([403, 429, 500, 502, 503, 504].includes(res.status) && attempt < 3) {
+      const waitMs = attempt * 2000;
+      console.log(`  ⏳ ${method} ${urlPath} → ${res.status}，${waitMs / 1000}s 后重试 (${attempt + 1}/3)`);
+      await new Promise((r) => setTimeout(r, waitMs));
+      return api(method, urlPath, body, attempt + 1);
+    }
     const err = new Error(`GitHub API ${method} ${urlPath} → ${res.status}: ${data.message || text.slice(0, 200)}`);
     err.status = res.status;
     err.data = data;
