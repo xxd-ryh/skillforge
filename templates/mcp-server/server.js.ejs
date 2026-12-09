@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+/**
+ * <%= skillName %> — MCP Server 入口
+ * <%= description %>
+ * 由 SkillForge 生成于 <%= date %>
+ *
+ * 运行: npm install && node server.js
+ * 客户端以 stdio 方式拉起本进程（Claude Code / Cursor 等通用 MCP 协议）。
+ */
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { z } from 'zod';
+
+const SKILL_NAME = '<%= skillName %>';
+
+const server = new McpServer({
+  name: SKILL_NAME,
+  version: '1.0.0',
+});
+
+// 注册工具：在这里实现你的核心逻辑
+server.tool(
+  SKILL_NAME,
+  '<%= description %>',
+  { input: z.string().describe('用户以自然语言描述的需求') },
+  async ({ input }) => {
+    // TODO: 把下面的占位逻辑替换成你的真实实现（调 API / 读数据 / 执行脚本……）
+    const result = `[${SKILL_NAME}] 收到输入: ${input}`;
+
+    return {
+      content: [{ type: 'text', text: result }],
+    };
+  }
+);
+
+// 以 stdio 传输启动
+const transport = new StdioServerTransport();
+await server.connect(transport);
+console.error(`[${SKILL_NAME}] MCP Server 已启动 (stdio)`);

@@ -1,0 +1,48 @@
+# <%= skillName %>
+
+> <%= description %>
+
+一个由 [SkillForge](https://github.com/xxd-ryh/skillforge) 生成的 MCP Server Skill（完整服务骨架，可直接接入 MCP 协议客户端）。
+
+## 快速开始
+
+```bash
+npm install
+node server.js
+```
+
+## 接入客户端
+
+| 客户端 | 配置方式 |
+| --- | --- |
+| Claude Code | `.claude/skills/<%= skillName %>/`，或在 MCP 配置中以 stdio 方式注册 `node server.js` |
+| Cursor | `.cursor/skills/<%= skillName %>/`，或在 MCP 设置中添加 stdio server |
+| VS Code Copilot | 通过 MCP extension 注册 |
+| Codex | CLI 原生支持 |
+
+通用 stdio 配置示例：
+
+```json
+{
+  "mcpServers": {
+    "<%= skillName %>": {
+      "command": "node",
+      "args": ["/absolute/path/to/<%= skillName %>/server.js"]
+    }
+  }
+}
+```
+
+## 文件说明
+
+- `SKILL.md` — 技能定义（含 frontmatter）
+- `server.js` — MCP Server 入口，`server.tool(...)` 处是你要实现的核心逻辑
+- `package.json` — 依赖：`@modelcontextprotocol/sdk` + `zod`
+
+## 自定义
+
+- 在 `server.js` 中替换 `TODO` 占位逻辑，或注册更多工具
+- 输入参数用 zod schema 定义，SDK 会自动生成给 Agent 的参数说明
+
+---
+由 SkillForge 生成于 <%= date %>

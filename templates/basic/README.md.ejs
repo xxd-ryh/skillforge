@@ -1,0 +1,29 @@
+# <%= skillName %>
+
+> <%= description %>
+
+一个由 [SkillForge](https://github.com/xxd-ryh/skillforge) 生成的 AI Agent Skill（基础模板，纯提示词驱动，无外部依赖）。
+
+## 使用方式
+
+将本目录放入支持 SKILL.md 的客户端技能目录：
+
+| 客户端 | 位置 |
+| --- | --- |
+| Claude Code | `.claude/skills/<%= skillName %>/` |
+| Cursor | `.cursor/skills/<%= skillName %>/` |
+| VS Code Copilot | 通过 extension 集成 |
+| Codex | CLI 原生支持 |
+
+## 文件说明
+
+- `SKILL.md` — 技能定义（含 frontmatter：name / description / version / author / tags）
+  - **name / description** 会影响 Agent 的触发匹配，建议按实际用途精修 description
+
+## 自定义
+
+- 修改 `SKILL.md` 的「工作流程」「注意事项」来调整 Agent 行为
+- 修改 frontmatter 的 `author` 和 `tags`
+
+---
+由 SkillForge 生成于 <%= date %>

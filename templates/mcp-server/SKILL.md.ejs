@@ -1,0 +1,37 @@
+---
+name: <%= skillName %>
+description: >-
+  <%= description %>
+  触发场景：用户说"帮我<%= skillName %>"或相关关键词时自动调用。
+  本 Skill 以 MCP Server 形式运行，通过 stdio 与客户端通信。
+version: 1.0.0
+author: your-name
+tags: [mcp, tool]
+---
+
+# <%= skillName %>
+
+## 概述
+<%= description %>
+
+本 Skill 是一个 MCP（Model Context Protocol）Server，暴露一个名为 `<%= skillName %>` 的工具供 Agent 调用。
+
+## 工作流程
+1. 客户端通过 stdio 启动 `server.js`
+2. Agent 按需调用 `<%= skillName %>` 工具并传入参数
+3. Server 执行处理逻辑并返回结果文本
+
+## 输入格式
+- `input`（string，必填）：用户以自然语言描述的需求
+
+## 输出格式
+工具调用结果，以文本形式返回。
+
+## 运行前提
+- Node.js >= 18
+- 在本目录执行 `npm install` 安装依赖
+
+## 注意事项
+- 保持简洁，一次对话完成一个任务
+- 不确定的信息主动追问
+- 修改工具行为请编辑 `server.js` 中 `server.tool(...)` 的处理函数
